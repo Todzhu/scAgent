@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "scagent"
+version = "0.1.0"
+description = "scAgent: autonomous single-cell RNA-seq analysis agent powered by LangGraph and scverse"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+
+dependencies = [
+    # LangChain / LangGraph
+    "langgraph>=1.0",
+    "langchain-core>=0.3",
+    "langchain-anthropic>=0.3",
+    "langchain-openai>=0.3",
+    "langgraph-checkpoint-sqlite>=2.0",
+    # scverse
+    "scanpy>=1.10",
+    "anndata>=0.10",
+    "scvi-tools>=1.1",
+    "celltypist>=1.6",
+    "decoupler>=1.6",
+    "pertpy>=0.7",
+    "scrublet>=0.2.3",
+    # DE analysis
+    "pydeseq2>=0.4",
+    # Infrastructure
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "typer>=0.9",
+    "rich>=13.0",
+    "structlog>=23.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[project.scripts]
+scagent = "scagent.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scagent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

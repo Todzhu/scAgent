@@ -1,0 +1,53 @@
+# scAgent default configuration
+
+llm:
+  provider: minimax
+  model: minimax-2.7
+  temperature: 0.1
+  max_tokens: 4096
+  base_url: https://api.minimaxi.chat/v1
+  api_key: null
+
+qc:
+  mito_prefix: "MT-"
+  mad_n_genes: 5.0
+  mad_n_counts: 5.0
+  mad_pct_mito: 3.0
+  min_genes: 200
+  min_cells: 3
+
+doublet:
+  expected_rate: null    # auto-detect based on cell count
+  score_threshold: null  # use scrublet auto-threshold
+
+normalization:
+  method: shifted_log
+  target_sum: null       # median library size
+
+feature:
+  method: seurat_v3
+  n_top_genes: 2000
+
+integration:
+  method: harmony
+  batch_key: batch
+
+clustering:
+  resolution_range: [0.3, 2.0]
+  resolution_steps: 8
+  n_neighbors: 15
+
+annotation:
+  celltypist_model: Immune_All_Low.pkl
+
+de:
+  method: wilcoxon
+  groupby: cell_type
+  pseudobulk: true
+  sample_key: null
+
+perturbation:
+  perturbation_key: perturbation
+  control_label: control
+
+hitl: true
